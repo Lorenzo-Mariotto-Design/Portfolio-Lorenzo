@@ -9,6 +9,11 @@
   <meta property="og:description" content="Senior Product Designer based in London, currently at Sky.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://lorenzomariotto.com">
+  <meta property="og:image" content="https://lorenzomariotto.com/images/og-cover.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Lorenzo Mariotto, Senior Product Designer: portfolio cover with the Night Mode and Game destination case studies">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#0e0d0b">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%2316140f'/><text x='50' y='68' font-size='54' text-anchor='middle' fill='%23f4f1ea' font-family='Georgia,serif' font-style='italic'>L</text></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -20,18 +25,30 @@
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <!-- No top navigation on the home page: everything is reachable from the bento grid. -->
+  <header class="site-header">
+    <nav class="nav container" aria-label="Main">
+      <a class="brand" href="index.html" aria-label="Lorenzo Mariotto, home">
+        <span class="brand-mark">L</span>
+        <span class="brand-name">Lorenzo Mariotto</span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links">
+        <span class="sr-only">Menu</span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html" aria-current="page">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a class="nav-cta" href="contact.html">Get in touch</a></li>
+      </ul>
+    </nav>
+  </header>
 
   <main id="main">
     <!-- HERO: bento grid with intro, the two case studies, About page link and contact -->
     <section class="hero hero-bento container" id="top">
       <div class="bento">
         <div class="b b-intro reveal">
-          <div class="hero-meta">
-            <span class="status"><span class="dot" aria-hidden="true"></span>Senior Product Designer at Sky</span>
-          </div>
           <h1 class="hero-title">
-            <em>Ciao,</em> I’m Lorenzo —<br>
+            <em>Ciao,</em> I’m Lorenzo,<br>
             a product designer who makes<br class="hide-sm">
             complex things feel <em>simple.</em>
           </h1>
@@ -59,12 +76,8 @@
             <span class="big">Let’s talk.</span>
             <div class="b-contact-links">
               <span class="b-email"><a href="mailto:lorenzomariotto90@gmail.com">lorenzomariotto90@gmail.com</a><button class="b-copy" type="button" data-copy="lorenzomariotto90@gmail.com" aria-label="Copy email address">Copy</button></span>
-              <ul class="b-socials">
-                <li><a href="https://www.linkedin.com/in/lorenzo-mariotto-1b5647162" target="_blank" rel="noopener">LinkedIn ↗</a></li>
-                <li><a href="https://dribbble.com/Wario" target="_blank" rel="noopener">Dribbble ↗</a></li>
-                <li><a href="https://www.instagram.com/lorenzomariotto" target="_blank" rel="noopener">Instagram ↗</a></li>
-              </ul>
-              <a class="b-cv-btn" href="Lorenzo-Mariotto-CV.pdf" download>Download CV <span aria-hidden="true">↓</span></a>
+              <a class="b-cv-btn" href="contact.html">Send a message <span aria-hidden="true">→</span></a>
+              <a class="b-cv-link" href="Lorenzo-Mariotto-CV.pdf" download>Download CV <span aria-hidden="true">↓</span></a>
             </div>
           </div>
         </div>
