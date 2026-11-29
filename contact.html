@@ -70,45 +70,39 @@
           <dd>
             <ul class="contact-socials">
               <li><a href="https://www.linkedin.com/in/lorenzo-mariotto-1b5647162" target="_blank" rel="noopener">LinkedIn ↗</a></li>
-              <li><a href="https://dribbble.com/Wario" target="_blank" rel="noopener">Dribbble ↗</a></li>
               <li><a href="https://www.instagram.com/lorenzomariotto" target="_blank" rel="noopener">Instagram ↗</a></li>
             </ul>
           </dd>
         </div>
       </dl>
 
-      <a class="button button-ghost reveal" href="Lorenzo-Mariotto-CV.pdf" download>Download CV <span aria-hidden="true">↓</span></a>
+      <a class="button reveal" href="Lorenzo-Mariotto-CV.pdf" download>Download CV <span aria-hidden="true">↓</span></a>
     </section>
 
     <!-- Right: message form. Sent through Web3Forms, which emails it to me. -->
     <section class="contact-form-wrap reveal" aria-labelledby="form-title">
       <h2 class="sr-only" id="form-title">Send a message</h2>
       <form class="contact-form" id="contact-form" novalidate>
-        <div class="field-row">
-          <div class="field">
-            <label for="cf-first">First name <span>(required)</span></label>
-            <input id="cf-first" name="first" type="text" autocomplete="given-name" required>
-          </div>
-          <div class="field">
-            <label for="cf-last">Last name <span>(required)</span></label>
-            <input id="cf-last" name="last" type="text" autocomplete="family-name" required>
-          </div>
+        <div class="field">
+          <label for="cf-name">Name</label>
+          <input id="cf-name" name="name" type="text" autocomplete="name" required>
         </div>
         <div class="field">
-          <label for="cf-email">Email <span>(required)</span></label>
+          <label for="cf-email">Email</label>
           <input id="cf-email" name="email" type="email" autocomplete="email" required>
         </div>
         <div class="field">
-          <label for="cf-message">Message <span>(required)</span></label>
-          <textarea id="cf-message" name="message" rows="5" required></textarea>
+          <label for="cf-message">Message</label>
+          <textarea id="cf-message" name="message" rows="5" placeholder="Role, team, location, and anything else useful" required></textarea>
         </div>
         <!-- Spam trap: hidden from people, bots tick it -->
         <input class="sr-only" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <p class="form-error" id="cf-error" role="alert" hidden>Please fill in every field with a valid email address.</p>
+        <p class="form-error" id="cf-error" role="alert" hidden>Please add your name, a valid email and a message.</p>
         <div class="form-foot">
           <button class="button" type="submit" id="cf-send">Send message <span aria-hidden="true">→</span></button>
           <p class="form-note" id="cf-note" role="status" aria-live="polite"></p>
         </div>
+        <p class="form-privacy">Your details are only used to reply to you.</p>
       </form>
     </section>
   </main>
@@ -139,7 +133,7 @@
         }
         error.hidden = true;
         const d = Object.fromEntries(new FormData(form));
-        const name = (d.first.trim() + " " + d.last.trim()).trim();
+        const name = d.name.trim();
 
         send.disabled = true;
         send.textContent = "Sending…";
@@ -162,7 +156,7 @@
           const out = await res.json().catch(() => ({}));
           if (!res.ok || out.success === false) throw new Error(out.message || "Send failed");
           form.reset();
-          note.textContent = "Thanks, " + d.first.trim() + "! Your message is on its way. I’ll be in touch soon.";
+          note.textContent = "Thanks, " + name.split(/s+/)[0] + "! Your message is on its way. I’ll be in touch soon.";
           note.classList.add("is-ok");
         } catch {
           note.innerHTML = 'Sorry, that didn’t send. Please email me at <a href="mailto:lorenzomariotto90@gmail.com">lorenzomariotto90@gmail.com</a>.';
