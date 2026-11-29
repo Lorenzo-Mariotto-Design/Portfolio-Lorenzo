@@ -35,7 +35,7 @@ Missing images show a styled placeholder until you add them.
 - `images/portrait.jpg` — about photo (4:5)
 - `images/visuals/01.jpg` … `08.jpg` — visuals gallery
 - `images/soma/01.jpg` … `04.jpg` — final SOMA screens
-- `resume.pdf` — CV download
+- `Lorenzo-Mariotto-CV.pdf` — CV download
 
 ## Deploying to lorenzomariotto.com
 
