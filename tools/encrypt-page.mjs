@@ -48,7 +48,7 @@ const page = `<!DOCTYPE html>
 <body>
   <main class="lock" id="lock">
     <a class="brand" href="index.html" aria-label="Lorenzo Mariotto, home">
-      <span class="brand-mark">L</span>
+      <span class="brand-mark"><img src="images/logo.svg" alt="" width="17" height="22"></span>
       <span class="brand-name">Lorenzo Mariotto</span>
     </a>
     <form class="lock-card" id="lock-form" autocomplete="off">
