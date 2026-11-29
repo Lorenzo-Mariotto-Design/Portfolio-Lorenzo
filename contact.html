@@ -80,7 +80,7 @@
       <a class="button button-ghost reveal" href="Lorenzo-Mariotto-CV.pdf" download>Download CV <span aria-hidden="true">↓</span></a>
     </section>
 
-    <!-- Right: message form. No server: it opens the visitor's email app with the message ready to send. -->
+    <!-- Right: message form. Sent through Web3Forms, which emails it to me. -->
     <section class="contact-form-wrap reveal" aria-labelledby="form-title">
       <h2 class="sr-only" id="form-title">Send a message</h2>
       <form class="contact-form" id="contact-form" novalidate>
@@ -102,10 +102,12 @@
           <label for="cf-message">Message <span>(required)</span></label>
           <textarea id="cf-message" name="message" rows="5" required></textarea>
         </div>
+        <!-- Spam trap: hidden from people, bots tick it -->
+        <input class="sr-only" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
         <p class="form-error" id="cf-error" role="alert" hidden>Please fill in every field with a valid email address.</p>
         <div class="form-foot">
-          <button class="button" type="submit">Send message <span aria-hidden="true">→</span></button>
-          <p class="form-note">Opens your email app with your message ready to send.</p>
+          <button class="button" type="submit" id="cf-send">Send message <span aria-hidden="true">→</span></button>
+          <p class="form-note" id="cf-note" role="status" aria-live="polite"></p>
         </div>
       </form>
     </section>
@@ -119,11 +121,16 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
-    /* Contact form: check the fields, then hand the message to the visitor's email app. */
+    /* Contact form: check the fields, send through Web3Forms, then confirm on the page. */
     (() => {
+      const ACCESS_KEY = "60d5dfd4-0c30-4842-9d38-2fcb20b92239"; // Web3Forms key: it can only send to my inbox
       const form = document.getElementById("contact-form");
       const error = document.getElementById("cf-error");
-      form.addEventListener("submit", (e) => {
+      const note = document.getElementById("cf-note");
+      const send = document.getElementById("cf-send");
+      const sendLabel = send.innerHTML;
+
+      form.addEventListener("submit", async (e) => {
         e.preventDefault();
         if (!form.checkValidity()) {
           error.hidden = false;
@@ -133,14 +140,36 @@
         error.hidden = true;
         const d = Object.fromEntries(new FormData(form));
         const name = (d.first.trim() + " " + d.last.trim()).trim();
-        const subject = "Portfolio enquiry from " + name;
-        const body = d.message.trim() + "\n\n" + name + "\n" + d.email.trim();
-        window.location.href = "mailto:lorenzomariotto90@gmail.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
-        const toast = document.getElementById("toast");
-        if (toast) {
-          toast.textContent = "Opening your email app…";
-          toast.classList.add("is-visible");
-          setTimeout(() => toast.classList.remove("is-visible"), 3000);
+
+        send.disabled = true;
+        send.textContent = "Sending…";
+        note.textContent = "";
+        try {
+          const res = await fetch("https://api.web3forms.com/submit", {
+            method: "POST",
+            headers: { "Content-Type": "application/json", Accept: "application/json" },
+            body: JSON.stringify({
+              access_key: ACCESS_KEY,
+              subject: "Portfolio enquiry from " + name,
+              from_name: "lorenzomariotto.com",
+              name,
+              email: d.email.trim(),
+              replyto: d.email.trim(),
+              message: d.message.trim(),
+              botcheck: d.botcheck ? true : ""
+            })
+          });
+          const out = await res.json().catch(() => ({}));
+          if (!res.ok || out.success === false) throw new Error(out.message || "Send failed");
+          form.reset();
+          note.textContent = "Thanks, " + d.first.trim() + "! Your message is on its way. I’ll be in touch soon.";
+          note.classList.add("is-ok");
+        } catch {
+          note.innerHTML = 'Sorry, that didn’t send. Please email me at <a href="mailto:lorenzomariotto90@gmail.com">lorenzomariotto90@gmail.com</a>.';
+          note.classList.remove("is-ok");
+        } finally {
+          send.disabled = false;
+          send.innerHTML = sendLabel;
         }
       });
     })();

@@ -526,6 +526,9 @@ button.gv-num:hover { transform: scale(1.08); }
 .contact-form .button { font: 500 1rem/1 var(--sans); cursor: pointer; }
 .form-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px; }
 .form-note { margin: 0; color: var(--muted); font-size: .85rem; }
+.form-note.is-ok { color: var(--accent); }
+.form-note a { color: var(--ink); text-decoration: underline; }
+.contact-form .button:disabled { opacity: .6; cursor: wait; }
 .nav-links .nav-cta[aria-current="page"] { background: var(--accent); color: #16140f; text-decoration: none; }
 @media (max-width: 900px) { .contact-page { grid-template-columns: 1fr; } }
 @media (max-width: 560px) { .field-row { grid-template-columns: 1fr; gap: 30px; } }
