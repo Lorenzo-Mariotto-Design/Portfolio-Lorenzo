@@ -246,7 +246,7 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; }
 .case-title { font: 400 clamp(2rem, 3.6vw, 3rem)/1 var(--serif); display: flex; align-items: baseline; gap: 12px; transition: color .3s; }
 .case-arrow { font: 400 .55em/1 var(--sans); opacity: .5; transition: transform .4s var(--ease), opacity .3s; }
 .case-tile:hover .case-title { color: var(--accent); }
-.case-tile:hover .case-arrow { opacity: 1; transform: translate(4px, -4px); }
+.case-tile:hover .case-arrow { opacity: 1; transform: translateX(4px); }
 @media (max-width: 720px) { .case-grid { grid-template-columns: 1fr; gap: 48px; } }
 .tags { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 0 0 28px; list-style: none; }
 .tags li { padding: 6px 12px; border: 1px solid var(--line); border-radius: 99px; font-size: .82rem; }

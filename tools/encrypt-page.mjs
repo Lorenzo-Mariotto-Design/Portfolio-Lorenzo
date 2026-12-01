@@ -61,7 +61,7 @@ const page = `<!DOCTYPE html>
         <button class="button" type="submit">Unlock <span aria-hidden="true">→</span></button>
       </div>
       <p class="lock-error" id="lock-error" role="alert" hidden>That password isn’t right. Please try again.</p>
-      <p class="lock-links"><a class="text-link" href="index.html">← Back to home</a> <a class="text-link" href="index.html#contact">Request access</a></p>
+      <p class="lock-links"><a class="text-link" href="index.html">← Back to work</a> <a class="text-link" href="contact.html">Request access</a></p>
     </form>
     <noscript><p class="lock-note">Please enable JavaScript to unlock this page.</p></noscript>
   </main>
