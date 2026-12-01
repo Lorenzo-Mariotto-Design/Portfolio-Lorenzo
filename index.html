@@ -58,7 +58,9 @@
         </div>
 
         <a class="b b-case b-nm media reveal" href="night-mode.html">
-          <img src="images/night-mode/thumb.jpg" alt="A couple cuddled up on the sofa watching Avatar on Sky Glass in a dark living room">
+          <video autoplay muted loop playsinline preload="metadata" poster="images/night-mode/hero-reel-poster.jpg" aria-hidden="true">
+            <source src="videos/night-mode/hero-reel.mp4" type="video/mp4">
+          </video>
           <span class="b-cap"><strong>Night Mode feature on Sky Glass and Sky Stream</strong></span>
         </a>
 
@@ -169,5 +171,15 @@
     <img alt="">
   </div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script>
+    /* Night Mode tile video: play only on screen; still frame for reduced motion. */
+    (() => {
+      const v = document.querySelector(".b-nm video");
+      if (!v) return;
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches) { v.removeAttribute("autoplay"); v.pause(); return; }
+      if (!("IntersectionObserver" in window)) return;
+      new IntersectionObserver(([e]) => { e.isIntersecting ? v.play().catch(() => {}) : v.pause(); }, { threshold: 0.2 }).observe(v);
+    })();
+  </script>
 </body>
 </html>

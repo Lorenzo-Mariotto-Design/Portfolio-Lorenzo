@@ -44,6 +44,20 @@
   </header>
 
   <main id="main">
+    <div class="container nm-hero-top">
+      <figure class="cs-cover gv-video gv-reel reveal" id="nm-hero">
+        <div class="gv-reel-frame">
+          <video autoplay muted loop playsinline preload="metadata" poster="images/night-mode/hero-reel-poster.jpg" aria-label="A living room from afternoon to evening: at sunset Night Mode turns on and dims the TV, then a split view compares Night mode off and on">
+            <source src="videos/night-mode/hero-reel.mp4" type="video/mp4">
+          </video>
+          <button class="gv-reel-toggle" type="button" aria-label="Pause video">
+            <svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><rect x="3.5" y="2.5" width="3" height="11" rx="1"/><rect x="9.5" y="2.5" width="3" height="11" rx="1"/></svg>
+            <svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.8v10.4a.6.6 0 0 0 .9.5l8.2-5.2a.6.6 0 0 0 0-1L5.4 2.3a.6.6 0 0 0-.9.5z"/></svg>
+          </button>
+        </div>
+      </figure>
+    </div>
+
     <section class="cs-hero container">
       <a class="text-link reveal" href="index.html">← All work</a>
       <p class="eyebrow reveal">Case study · Sky Glass &amp; Stream · Accessibility</p>
@@ -58,12 +72,6 @@
       </dl>
     </section>
 
-    <div class="container">
-      <figure class="cs-cover media reveal">
-        <img src="images/night-mode/01-cover.jpg" alt="Night Mode title slide: a couple watching a dimmed TV in a dark living room" loading="lazy">
-        <span class="media-fallback" aria-hidden="true">NIGHT MODE</span>
-      </figure>
-    </div>
 
     <section class="cs-section container">
       <div class="cs-label reveal"><p class="eyebrow">01 — Overview</p></div>
@@ -287,5 +295,27 @@
     <img alt="">
   </div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script>
+    /* Hero video: play only on screen, pause button, still frame for reduced motion. */
+    (() => {
+      const fig = document.getElementById("nm-hero");
+      if (!fig) return;
+      const video = fig.querySelector("video");
+      const toggle = fig.querySelector(".gv-reel-toggle");
+      const sync = () => { fig.classList.toggle("is-paused", video.paused); toggle.setAttribute("aria-label", video.paused ? "Play video" : "Pause video"); };
+      video.addEventListener("play", sync); video.addEventListener("pause", sync);
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches) { video.removeAttribute("autoplay"); video.pause(); }
+      toggle.addEventListener("click", () => {
+        if (video.paused) { delete video.dataset.userPaused; video.play().catch(() => {}); }
+        else { video.dataset.userPaused = "1"; video.pause(); }
+      });
+      if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        new IntersectionObserver(([e]) => {
+          if (e.isIntersecting && !video.dataset.userPaused) video.play().catch(() => {}); else if (!e.isIntersecting) video.pause();
+        }, { threshold: 0.2 }).observe(video);
+      }
+      sync();
+    })();
+  </script>
 </body>
 </html>
